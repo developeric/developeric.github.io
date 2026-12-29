@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eric Andres Fariña (Developeric) · Full Stack Developer</title>
+    <meta name="description" content="Desarrollador Full Stack de Formosa, Argentina. Sistemas de gestión web y móviles con React, React Native y Node.js." />
+    <meta property="og:title" content="Eric Andres Fariña · Developeric" />
+    <meta property="og:description" content="Management systems for web and mobile · React, React Native, Node.js" />
+    <link rel="icon" href="/favicon.svg" />
+    <script>
+      // Aplica el tema antes de pintar para evitar el parpadeo.
+      try {
+        var t = localStorage.getItem('tema')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

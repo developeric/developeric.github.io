@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>CV - Eric Andres Fariña</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/merriweather/400.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource/merriweather/700.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource/merriweather/400-italic.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource/merriweather/700-italic.css" />
+<style>
+  @page { size: A4; margin: 11mm 13mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 8.6pt/1.42 Merriweather, Georgia, serif; color: #111; }
+  a { color: #1155cc; }
+  header { display: grid; grid-template-columns: 33mm 1fr; align-items: center; text-align: center; padding-bottom: 2.5mm; border-bottom: 1.2pt solid #111; }
+  header img { width: 31mm; height: 31mm; border-radius: 50%; }
+  h1 { font-size: 21pt; line-height: 1.3; }
+  .perfil { font-style: italic; margin-top: 2mm; }
+  h2 { font-size: 10.5pt; font-weight: 400; text-transform: uppercase; border-bottom: 1.2pt solid #111; margin: 3mm 0 1.5mm; }
+  .fila { display: flex; justify-content: space-between; gap: 4mm; font-weight: 700; }
+  .fila span:last-child { white-space: nowrap; }
+  .fecha { text-align: right; font-style: italic; }
+  .stack { font-style: italic; }
+  .proyecto { text-decoration: underline; margin-top: 1mm; }
+  ul { padding-left: 6mm; margin: .5mm 0 1.5mm; }
+</style>
+</head>
+<body>
+<header>
+  <img src="foto.jpg" alt="" />
+  <div>
+    <h1>Eric Andres Fariña</h1>
+    <p>Formosa, Argentina</p>
+    <p><a href="mailto:ericfarinandres@gmail.com">ericfarinandres@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/eric-andres-fari%C3%B1a-636b5a38b/">linkedin.com/in/eric-andres-fariña-636b5a38b</a> · <a href="https://github.com/developeric">github.com/developeric</a></p>
+  </div>
+</header>
+
+<p class="perfil">Perfil <b>Full Stack</b> con formación en Desarrollo de Software Multiplataforma y enfoque en <b>desarrollo frontend, autenticación y gestión de roles</b>. Con experiencia en el desarrollo de una plataforma web con pagos en línea para una cámara de pymes, trabajando en equipo con Git y control de versiones.</p>
+<p class="perfil">Desarrollo interfaces web con React y aplicaciones móviles con React Native y Expo, y servicios backend con Node.js, Express y TypeScript, con bases de datos SQL y NoSQL, autenticación con JWT y cifrado de contraseñas con bcrypt.</p>
+
+<h2>Experiencia profesional</h2>
+<p class="fila"><span>Sistema de gestión para kioscos – Proyecto propio, desarrollo Full Stack</span><span>Formosa, Argentina.</span></p>
+<p class="fecha">2026</p>
+<p class="stack">React · TypeScript · Tailwind CSS · Node.js · Express · PostgreSQL (Supabase) · JWT · bcrypt · Vercel</p>
+<ul>
+  <li>Punto de venta web instalable (PWA) para kioscos, usable desde el celular y la PC, con roles de dueño y empleado.</li>
+  <li>Escaneo de códigos de barras, turnos con arqueo de caja, cobros en efectivo, transferencia, mixto o fiado.</li>
+  <li>Inventario con importación y exportación a Excel, panel de ventas y ganancias, y auditoría.</li>
+  <li>Acceso con PIN y bloqueo por intentos; permite vender sin internet y sincroniza al reconectar.</li>
+</ul>
+
+<p class="fila"><span>CAPyMEF – Práctica Profesional en Desarrollo Full Stack</span><span>Formosa, Argentina.</span></p>
+<p class="fecha">Mayo 2026 – Diciembre 2026</p>
+<p>Plataforma web CAPyMEF (Cámara de Pequeñas y Medianas Empresas de Formosa):</p>
+<p class="stack">React 19 · Vite · Tailwind CSS · Node.js · Express 5 · PostgreSQL · Sequelize · JWT · bcrypt · Mercado Pago</p>
+<ul>
+  <li>Desarrollo del frontend en React: landing, área de socios y panel de administración, con rutas protegidas según el rol del usuario.</li>
+  <li>Módulos de registro, inicio de sesión con JWT y asignación de roles (socio y administrador), con contraseñas cifradas con bcrypt.</li>
+  <li>Pagos de cuotas con Mercado Pago y módulo de finanzas con listado de cuotas, filtros, buscador y paginación.</li>
+  <li>Noticias, notificaciones y eventos con mapa interactivo de ubicación (Leaflet), integrados con una API REST propia.</li>
+  <li>Más de 230 de los 595 commits del repositorio, en un equipo de 3 personas.</li>
+</ul>
+
+<h2>Proyectos destacables</h2>
+<p class="proyecto">HumanIA Contratos – Agente de IA para contratos laborales</p>
+<p class="stack">Python · FastAPI · Ollama · ChromaDB · React · TypeScript</p>
+<ul>
+  <li>Agente de IA local que arma contratos de trabajo a partir de lenguaje natural y documentos: el modelo solo extrae y clasifica, y las cláusulas son las aprobadas por la empresa.</li>
+  <li>Frontend en React y TypeScript con chat, listado y detalle de contratos, y flujo de aprobación con roles de solicitante y revisor.</li>
+</ul>
+
+<h2>Educación</h2>
+<p class="fila"><span>TECNICATURA SUPERIOR EN DESARROLLO DE SOFTWARE MULTIPLATAFORMA</span><span>Formosa, Argentina</span></p>
+<p class="fila" style="font-weight:400"><span>Instituto Politécnico Formosa · 2.144 horas</span><span><i>2025 – 2026</i></span></p>
+
+<h2>Habilidades técnicas</h2>
+<ul>
+  <li>Frontend: React – React Native – Expo – JavaScript – TypeScript – HTML5 – CSS3 – Tailwind CSS – Vite</li>
+  <li>Backend: Node.js – Express – APIs REST – JWT – bcrypt – Python</li>
+  <li>Base de Datos: PostgreSQL – SQL – NoSQL – Supabase – Sequelize – MongoDB</li>
+  <li>Herramientas: Git – GitHub – Docker – Jira – Canva</li>
+  <li>Idiomas: Español (nativo) – Inglés (intermedio)</li>
+</ul>
+</body>
+</html>

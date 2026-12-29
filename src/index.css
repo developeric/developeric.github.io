@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fffdf8;
+  --alt: #f6f2e8;
+  --card: #ffffff;
+  --fg: #0e0d0b;
+  --muted: #5c574d;
+  --line: #e8e2d3;
+  --accent: #8a5a00;
+  --on-accent: #ffffff;
+  --amber: #ffc21a;
+  --btn: #0e0d0b;
+  --btn-fg: #ffc21a;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c0b09;
+  --alt: #141210;
+  --card: #1a1713;
+  --fg: #fbf7ec;
+  --muted: #b5ae9d;
+  --line: #332f26;
+  --accent: #ffc21a;
+  --on-accent: #1c1400;
+  --amber: #ffc21a;
+  --btn: #ffc21a;
+  --btn-fg: #1c1400;
+  color-scheme: dark;
+}
+
+/* Bloques negros: redefinen los colores solo dentro del elemento. */
+.negro {
+  --bg: #0e0d0b;
+  --alt: #0e0d0b;
+  --card: #1c1a15;
+  --fg: #fffaf0;
+  --muted: #b5ae9d;
+  --line: #38342b;
+  --accent: #ffc21a;
+  --on-accent: #1c1400;
+  --btn: #ffc21a;
+  --btn-fg: #1c1400;
+  color: var(--fg);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-alt: var(--alt);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-amber: var(--amber);
+  --color-btn: var(--btn);
+  --color-btn-fg: var(--btn-fg);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+/* Sin desplazamiento horizontal (clip no rompe los elementos fijos). */
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5;
+}
+
+@layer components {
+  /* Resaltador sobre la frase clave del título */
+  .marca {
+    background: linear-gradient(transparent 62%, var(--amber) 62% 92%, transparent 92%);
+    box-decoration-break: clone;
+  }
+  .dark .marca {
+    background: none;
+    color: var(--amber);
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+  .title {
+    @apply font-display text-4xl font-semibold tracking-tight text-balance md:text-5xl;
+  }
+  .eyebrow {
+    @apply text-accent mb-3 text-sm font-semibold tracking-widest uppercase;
+  }
+  .btn-main {
+    @apply btn bg-btn text-btn-fg;
+  }
+  .btn-ghost {
+    @apply btn border-line hover:border-accent border;
+  }
+  .chip {
+    @apply border-line text-muted rounded-full border px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* Carrusel de capturas */
+.cinta {
+  scrollbar-width: none;
+}
+.cinta::-webkit-scrollbar {
+  display: none;
+}
+.zoom {
+  animation: zoom 0.25s ease-out;
+}
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom {
+    animation: none;
+  }
+  /* Sin avance automático no hace falta la segunda copia */
+  .copia {
+    display: none;
+  }
+}
+
+/* Onda al hacer clic: una gota de agua celeste y blanca */
+.onda,
+.onda::after {
+  position: absolute;
+  border-radius: 50%;
+}
+.onda {
+  position: fixed;
+  z-index: 60;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  background: radial-gradient(circle, rgb(255 255 255 / 0) 30%, rgb(125 211 252 / 0.3) 52%, rgb(56 189 248 / 0.55) 63%, rgb(255 255 255 / 0.95) 68%, rgb(125 211 252 / 0) 72%);
+  filter: drop-shadow(0 2px 5px rgb(14 165 233 / 0.35));
+  pointer-events: none;
+}
+/* Segundo anillo, por dentro, como el agua que rebota */
+.onda::after {
+  content: '';
+  inset: 22%;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 0 6px rgb(56 189 248 / 0.8),
+    inset 0 0 8px rgb(125 211 252 / 0.7);
+}
+
+/* Presión: botones y enlaces con forma de botón se hunden al apretarlos (la lupa no) */
+button:not([data-visible]),
+.btn-main,
+.btn-ghost,
+a.rounded-xl {
+  transition:
+    scale 0.12s ease-out,
+    translate 0.15s,
+    transform 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+button:not([data-visible]):active,
+.btn-main:active,
+.btn-ghost:active,
+a.rounded-xl:active {
+  scale: 0.94;
+}
+
+/* Luz que sigue al cursor */
+.foco {
+  position: relative;
+}
+.foco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx, -300px) var(--my, -300px), color-mix(in srgb, var(--amber) 20%, transparent), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.foco:hover::after {
+  opacity: 1;
+}
